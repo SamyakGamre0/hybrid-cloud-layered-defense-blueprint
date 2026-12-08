@@ -1,0 +1,76 @@
+{
+  "blueprint_version": "1.0",
+  "scope": "Hybrid Cloud Enterprise Network (On-Premises Datacenter to AWS/Azure VPC)",
+  "threats": [
+    {
+      "threat_id": "THR-001",
+      "threat_name": "Lateral Movement via Compromised VPN",
+      "threat_actor": "External Adversary / Cybercrime Syndicate",
+      "attack_vector": "Compromised remote-access credentials used to pivot across site-to-site IPsec/Direct Connect tunnels between on-premises and cloud VPC subnets.",
+      "mitre_attack": [
+        "Initial Access (T1078)",
+        "Lateral Movement (T1021)"
+      ],
+      "pre_mitigation_likelihood": "High",
+      "pre_mitigation_impact": "Critical",
+      "layered_mitigation_control": "Phishing-resistant MFA + Zero Trust Network Access (ZTNA), East-West Next-Gen Firewall (NGFW) micro-segmentation, and Network IDS/IPS behavioral inspection.",
+      "post_mitigation_residual_risk": "Low"
+    },
+    {
+      "threat_id": "THR-002",
+      "threat_name": "Zero-Day Ransomware via Phishing",
+      "threat_actor": "Ransomware-as-a-Service (RaaS) Operator",
+      "attack_vector": "Spear-phishing payload delivered to corporate endpoints that propagates encryption across on-premises SMB shares and hybrid cloud workloads.",
+      "mitre_attack": [
+        "Initial Access (T1566)",
+        "Impact (T1486)"
+      ],
+      "pre_mitigation_likelihood": "High",
+      "pre_mitigation_impact": "Critical",
+      "layered_mitigation_control": "Secure Email Gateway sandboxing, Endpoint Detection & Response (EDR/XDR) behavioral containment, NGFW SMB/egress filtering, and immutable air-gapped cloud backups.",
+      "post_mitigation_residual_risk": "Medium"
+    },
+    {
+      "threat_id": "THR-003",
+      "threat_name": "Cloud S3/Blob Storage Data Exfiltration",
+      "threat_actor": "External Attacker / Opportunistic Threat Group",
+      "attack_vector": "Misconfigured cloud bucket policies or leaked IAM keys exploited to extract sensitive enterprise datasets over public internet egress.",
+      "mitre_attack": [
+        "Collection (T1530)",
+        "Exfiltration (T1567)"
+      ],
+      "pre_mitigation_likelihood": "High",
+      "pre_mitigation_impact": "Critical",
+      "layered_mitigation_control": "Cloud Security Posture Management (CSPM), VPC Endpoints/PrivateLink private routing, Cloud DLP inspection, and egress firewall deny-by-default rules.",
+      "post_mitigation_residual_risk": "Low"
+    },
+    {
+      "threat_id": "THR-004",
+      "threat_name": "Public DMZ Web Exploit / SQLi",
+      "threat_actor": "External Web Attacker / Hacktivist",
+      "attack_vector": "Exploitation of internet-facing DMZ web application vulnerabilities to access backend hybrid databases across cloud/on-prem tiers.",
+      "mitre_attack": [
+        "Initial Access (T1190)",
+        "Credential Access (T1552)"
+      ],
+      "pre_mitigation_likelihood": "High",
+      "pre_mitigation_impact": "High",
+      "layered_mitigation_control": "Edge Web Application Firewall (WAF) & DDoS shield, DMZ perimeter NGFW + IPS virtual patching, and database activity monitoring with strict tier isolation.",
+      "post_mitigation_residual_risk": "Low"
+    },
+    {
+      "threat_id": "THR-005",
+      "threat_name": "Insider Credential & IAM Abuse",
+      "threat_actor": "Malicious or Compromised Privileged Insider",
+      "attack_vector": "Abuse of over-provisioned Active Directory or cloud IAM roles to modify firewall rules, disable logging, or access restricted cross-environment assets.",
+      "mitre_attack": [
+        "Privilege Escalation (T1078)",
+        "Defense Evasion (T1562)"
+      ],
+      "pre_mitigation_likelihood": "High",
+      "pre_mitigation_impact": "Critical",
+      "layered_mitigation_control": "Privileged Access Management (PAM) with Just-In-Time elevation, SIEM/UEBA anomaly alerting, and immutable centralized audit logging.",
+      "post_mitigation_residual_risk": "Low"
+    }
+  ]
+}
