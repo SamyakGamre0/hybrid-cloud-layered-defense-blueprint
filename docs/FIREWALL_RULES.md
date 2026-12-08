@@ -13,7 +13,8 @@
 | FW-B1-002 | 0.0.0.0/0 (Internet) | 10.20.1.0/24 (Cloud DMZ ALB) | TCP | 80 | ALLOW | L7 | Permit HTTP solely for edge 301 redirect to HTTPS 443; rate-limited. |
 | FW-B1-003 | 0.0.0.0/0 (Internet) | 10.20.1.0/24 (Cloud DMZ WAF) | TCP | 443 | DENY | L7 | Block SQLi, XSS, SSRF, and malformed HTTP payloads matching OWASP CRS or rate-limit thresholds. |
 | FW-B1-004 | 10.20.1.0/24 (Cloud DMZ) | 0.0.0.0/0 (Internet) | ANY | ANY | DROP | Stateful | Drop unsolicited outbound egress initiated from DMZ hosts to public Internet. |
-| FW-B1-005 | 0.0.0.0/0 (Internet) | 10.20.1.0/24 (Cloud DMZ) | ANY | ANY | DROP | Stateful | Explicit default-drop for all other inbound ports and protocols (SSH, RDP, ICMP, raw TCP/UDP). |
+| FW-B1-005 | 0.0.0.0/0 (Internet) | 10.20.0.0/16 (Cloud VPC) | ANY | ANY | DROP | Stateful | Explicit default-drop for all other inbound ports and protocols targeting Cloud DMZ, App, or Database tiers. |
+| FW-B1-006 | 10.20.0.0/16, 10.10.0.0/16 (Internal Cloud & On-Premises) | 0.0.0.0/0 (Internet) | ANY | ANY | DENY | Deep Packet Inspection | Egress default-deny blocking unapproved outbound ports (e.g., C2 port 4444) and unauthorized external beaconing. |
 
 ## Boundary 2: Cloud DMZ <-> Internal App Tier
 - **Enforcement Points:** East-West Tier NGFW, VPC Security Groups & NACLs
